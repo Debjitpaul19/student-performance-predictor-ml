@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import joblib
-
 st.set_page_config(
     page_title="Student Performance Predictor",
     page_icon="🎓",
@@ -37,8 +36,7 @@ st.write(
     "a student's final Mathematics grade (G3)."
 )
 
-st.warning("The prediction form is coming next!")
-
+st.success("Choose a model and enter student information below.")
 st.caption("Developed as an AI/ML Portfolio Project.")
 st.divider()
 
@@ -66,11 +64,19 @@ col1, col2, col3 = st.columns(3)
 
 with col1:
     school = st.selectbox("School", ["GP", "MS"])
-    sex = st.selectbox("Gender", ["Male", "Female"])
+    sex = st.selectbox(
+        "Gender",
+        ["F", "M"],
+        format_func=lambda x: "Female" if x == "F" else "Male"
+    )
     age = st.slider("Age", 15, 22, 17)
 
 with col2:
-    address = st.selectbox("Address Type", ["Urban", "Rural"])
+    address = st.selectbox(
+        "Address Type",
+        ["U", "R"],
+        format_func=lambda x: "Urban" if x == "U" else "Rural"
+    )
     famsize = st.selectbox("Family Size", ["LE3", "GT3"])
     Pstatus = st.selectbox("Parents' Status", ["T", "A"])
 
