@@ -3,6 +3,11 @@ import streamlit as st
 import pandas as pd
 import joblib
 
+st.set_page_config(
+    page_title="Student Performance Predictor",
+    page_icon="🎓",
+    layout="wide"
+)
 # Project directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -13,19 +18,81 @@ def load_models():
     model2 = joblib.load(BASE_DIR / "models" / "student_model2.pkl")
 
     return model1, model2
-st.set_page_config(
-    page_title="Student Performance Predictor",
-    page_icon="🎓",
-    layout="wide"
-)
+
+st.markdown("""
+<style>
+
+.stApp {
+    background: linear-gradient(135deg, #0f172a, #111827);
+    color: #f8fafc;
+}
+
+h1 {
+    color: #38bdf8;
+    font-weight: 800;
+}
+
+h2, h3 {
+    color: #e2e8f0;
+}
+
+p, label, span {
+    color: #cbd5e1;
+}
+
+div[data-testid="stMetric"] {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+.stButton > button {
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: bold;
+}
+
+.stButton > button:hover {
+    border: 1px solid #38bdf8;
+    color: white;
+}
+
+div[data-testid="stExpander"] {
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 model1, model2 = load_models()
 
-st.title("🎓 Student Performance Predictor")
+st.markdown("""
+<div style="text-align: center; padding: 20px 0 10px 0;">
 
-st.markdown(
-    "### Predict student academic performance using Machine Learning."
-)
+    <h1 style="
+        font-size: 42px;
+        background: linear-gradient(90deg, #38bdf8, #818cf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    ">
+        🎓 Student Performance Predictor
+    </h1>
+
+    <p style="font-size: 17px; color: #94a3b8;">
+        Machine Learning Powered Academic Performance Prediction
+    </p>
+
+    <p style="font-size: 14px; color: #64748b;">
+        Predict final mathematics grades using student academic and lifestyle information.
+    </p>
+
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 
@@ -56,13 +123,52 @@ st.divider()
 
 st.header("⚙️ Choose Prediction Model")
 
+st.subheader("🤖 Choose Your Prediction Model")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.markdown("""
+    <div style="
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #38bdf8;
+        min-height: 150px;
+    ">
+        <h3 style="color: #38bdf8;">📊 Model 1</h3>
+        <h4>Without Previous Grades</h4>
+        <p>Predicts final grades using student demographics,
+        family background and lifestyle information.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col2:
+    st.markdown("""
+    <div style="
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #818cf8;
+        min-height: 150px;
+    ">
+        <h3 style="color: #818cf8;">🎯 Model 2</h3>
+        <h4>With Previous Grades</h4>
+        <p>Predicts final grades using student information
+        along with first and second period grades.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
 model_choice = st.radio(
-    "How would you like to predict the student's final grade?",
+    "Select your prediction model:",
     [
         "Model 1 – Without Previous Grades",
         "Model 2 – With Previous Grades"
-    ]
+    ],
+    horizontal=True
 )
+
+st.divider()
 
 if model_choice == "Model 1 – Without Previous Grades":
     st.info("This model uses student background and study-related information.")
@@ -72,7 +178,22 @@ else:
 st.write("Selected:", model_choice)
 st.divider()
 
-st.header("👨‍🎓 Student Information")
+st.markdown("""
+<div style="
+    background: #1e293b;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #38bdf8;
+    margin-bottom: 20px;
+">
+    <h2 style="margin: 0; color: #38bdf8;">
+        👨‍🎓 Student Information
+    </h2>
+    <p style="margin: 5px 0 0 0; color: #94a3b8;">
+        Enter the student's basic demographic and educational details.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 col1, col2, col3 = st.columns(3)
 
@@ -105,7 +226,22 @@ with col3:
 st.success("Basic student information form created!")
 st.divider()
 
-st.header("📚 Family & Educational Information")
+st.markdown("""
+<div style="
+    background: #1e293b;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #818cf8;
+    margin: 25px 0 20px 0;
+">
+    <h2 style="margin: 0; color: #818cf8;">
+        📚 Family & Education
+    </h2>
+    <p style="margin: 5px 0 0 0; color: #94a3b8;">
+        Provide information about the student's family and educational background.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 
@@ -160,7 +296,22 @@ with col2:
 st.success("Family and educational information added!")
 st.divider()
 
-st.header("🏡 Lifestyle & Social Information")
+st.markdown("""
+<div style="
+    background: #1e293b;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 5px solid #22c55e;
+    margin: 25px 0 20px 0;
+">
+    <h2 style="margin: 0; color: #22c55e;">
+        🌱 Lifestyle & Personal Habits
+    </h2>
+    <p style="margin: 5px 0 0 0; color: #94a3b8;">
+        Enter details about the student's daily habits and social activities.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 
@@ -260,12 +411,56 @@ if st.button("Predict Final Grade", type="primary"):
     # Display result
     st.success("Prediction completed successfully!")
 
-    st.subheader("🎯 Predicted Final Mathematics Grade")
+    st.markdown("""
+    <div style="
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #38bdf8;
+        margin-top: 20px;
+    ">
+        <h2 style="color: #38bdf8; text-align: center;">
+            🎯 Prediction Results
+        </h2>
+        <p style="color: #94a3b8; text-align: center;">
+            Predicted Final Mathematics Grade
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.metric(
-        label="Predicted G3 Grade",
-        value=f"{predicted_grade:.2f} / 20"
-    )
+    result_col1, result_col2, result_col3 = st.columns([1, 2, 1])
+
+    with result_col2:
+
+        st.metric(
+            label="Predicted G3 Grade",
+            value=f"{predicted_grade:.2f} / 20"
+        )
+
+        st.write("### 📊 Grade Performance Indicator")
+
+        grade_percentage = max(0, min(predicted_grade / 20, 1))
+
+        st.progress(grade_percentage)
+
+        st.caption(
+            f"Predicted grade: {grade_percentage * 100:.1f}% of maximum marks."
+        )
+
+        st.markdown("### 📈 Grade Interpretation")
+
+        grade_data = pd.DataFrame({
+            "Category": ["Predicted Grade", "Remaining Marks"],
+            "Marks": [
+                max(0, min(predicted_grade, 20)),
+                20 - max(0, min(predicted_grade, 20))
+            ]
+        })
+
+        st.bar_chart(
+            grade_data.set_index("Category"),
+            horizontal=True
+        )
 
     # Display performance category
     if predicted_grade >= 15:
