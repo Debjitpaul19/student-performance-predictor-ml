@@ -74,22 +74,22 @@ model1, model2 = load_models()
 st.markdown("""
 <div style="text-align: center; padding: 20px 0 10px 0;">
 
-    <h1 style="
-        font-size: 42px;
-        background: linear-gradient(90deg, #38bdf8, #818cf8);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    ">
-        🎓 Student Performance Predictor
-    </h1>
+<h1 style="
+    font-size: 42px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+">
+    🎓 Student Performance Predictor
+</h1>
 
-    <p style="font-size: 17px; color: #94a3b8;">
-        Machine Learning Powered Academic Performance Prediction
-    </p>
+<p style="font-size: 17px; color: #94a3b8;">
+    Machine Learning Powered Academic Performance Prediction
+</p>
 
-    <p style="font-size: 14px; color: #64748b;">
-        Predict final mathematics grades using student academic and lifestyle information.
-    </p>
+<p style="font-size: 14px; color: #64748b;">
+    Predict final mathematics grades using student academic and lifestyle information.
+</p>
 
 </div>
 """, unsafe_allow_html=True)
