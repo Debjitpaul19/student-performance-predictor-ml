@@ -248,8 +248,34 @@ if st.button("Predict Final Grade", type="primary"):
 
     input_df = pd.DataFrame([input_data])
 
-    st.success("Student information processed successfully!")
+    # Select the trained model
+    if model_choice == "Model 1 – Without Previous Grades":
+        selected_model = model1
+    else:
+        selected_model = model2
 
-    st.write("Number of input features:", len(input_df.columns))
+    # Generate prediction
+    predicted_grade = selected_model.predict(input_df)[0]
 
-    st.dataframe(input_df)
+    # Display result
+    st.success("Prediction completed successfully!")
+
+    st.subheader("🎯 Predicted Final Mathematics Grade")
+
+    st.metric(
+        label="Predicted G3 Grade",
+        value=f"{predicted_grade:.2f} / 20"
+    )
+
+    # Display performance category
+    if predicted_grade >= 15:
+        st.success("Excellent Performance 🌟")
+    elif predicted_grade >= 12:
+        st.info("Good Performance 👍")
+    elif predicted_grade >= 10:
+        st.warning("Average Performance 📚")
+    else:
+        st.error("Needs Academic Improvement 💪")
+
+    with st.expander("View Student Input Data"):
+        st.dataframe(input_df)
