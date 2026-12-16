@@ -108,6 +108,23 @@ Both models were evaluated using an 80:20 train-test split.
 
 ![Prediction Results](screenshots/prediction-results.png)
 
+## 📊 Model Visualizations
+
+### Model 1 – Actual vs Predicted Grades
+![Model 1 Actual vs Predicted](visualizations/model1_actual_vs_predicted.png)
+
+### Model 2 – Actual vs Predicted Grades
+![Model 2 Actual vs Predicted](visualizations/model2_actual_vs_predicted.png)
+
+### Model Performance Comparison
+![Model Performance Comparison](visualizations/model_performance_comparison.png)
+
+### Model 1 – Residual Error Plot
+![Model 1 Residual Plot](visualizations/model1_residual_plot.png)
+
+### Model 2 – Residual Error Plot
+![Model 2 Residual Plot](visualizations/model2_residual_plot.png)
+
 ## 📁 Project Structure
 
 ```text
