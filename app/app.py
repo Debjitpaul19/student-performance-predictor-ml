@@ -186,7 +186,97 @@ st.markdown("""
 **Important:** Model 1 is useful when previous examination grades are unavailable.
 """)
 
+# =====================================
+# MODEL INSIGHTS AND VISUALIZATIONS
+# =====================================
+
 st.divider()
+
+st.header("🔍 Interactive Model Insights")
+
+st.markdown(
+    "Explore prediction accuracy and understand "
+    "how both machine learning models perform."
+)
+
+# Actual vs Predicted
+st.subheader("🎯 Actual vs Predicted Grades")
+
+visual_col1, visual_col2 = st.columns(2)
+
+with visual_col1:
+    st.markdown("#### Model 1")
+    st.image(
+        BASE_DIR / "visualizations" / "model1_actual_vs_predicted.png",
+        use_container_width=True
+    )
+
+with visual_col2:
+    st.markdown("#### Model 2")
+    st.image(
+        BASE_DIR / "visualizations" / "model2_actual_vs_predicted.png",
+        use_container_width=True
+    )
+
+# Residual Error Plots
+st.subheader("📉 Residual Error Analysis")
+
+residual_col1, residual_col2 = st.columns(2)
+
+with residual_col1:
+    st.markdown("#### Model 1 Residuals")
+    st.image(
+        BASE_DIR / "visualizations" / "model1_residual_plot.png",
+        use_container_width=True
+    )
+
+with residual_col2:
+    st.markdown("#### Model 2 Residuals")
+    st.image(
+        BASE_DIR / "visualizations" / "model2_residual_plot.png",
+        use_container_width=True
+    )
+
+# Model explanations
+st.divider()
+
+st.subheader("🧠 Understanding the Models")
+
+with st.expander("How does Model 1 work?"):
+    st.write("""
+    Model 1 predicts final mathematics grades without using
+    previous examination grades (G1 and G2).
+
+    It uses student information, family background,
+    study habits and lifestyle-related features.
+
+    **Best use:** When previous examination grades
+    are unavailable.
+    """)
+
+with st.expander("How does Model 2 work?"):
+    st.write("""
+    Model 2 predicts final mathematics grades using
+    previous examination grades (G1 and G2), along with
+    other student information.
+
+    Previous examination grades provide useful
+    information about academic performance.
+
+    **Best use:** When previous examination grades
+    are available.
+    """)
+
+with st.expander("What are residuals?"):
+    st.write("""
+    A residual is the difference between an actual
+    grade and a predicted grade.
+
+    Residual = Actual Grade - Predicted Grade
+
+    Residuals closer to zero generally indicate
+    smaller prediction errors.
+    """)
 
 st.header("Student Grade Prediction")
 
@@ -485,6 +575,24 @@ if st.button("Predict Final Grade", type="primary"):
 
     # Generate prediction
     predicted_grade = selected_model.predict(input_df)[0]
+
+    # Downloadable Prediction Report
+
+    report_df = input_df.copy()
+
+    report_df["Selected Model"] = model_choice
+    report_df["Predicted Final Grade"] = round(
+        float(predicted_grade), 2
+    )
+
+    report_df["Maximum Marks"] = 20
+
+    st.download_button(
+        label="📥 Download Prediction Report",
+        data=report_df.to_csv(index=False),
+        file_name="student_prediction_report.csv",
+        mime="text/csv"
+    )
 
     # Display result
     st.success("Prediction completed successfully!")
