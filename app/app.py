@@ -110,6 +110,84 @@ with col2:
 
 st.divider()
 
+# ==============================
+# MODEL PERFORMANCE DASHBOARD
+# ==============================
+
+st.divider()
+
+st.header("📊 Model Performance Dashboard")
+
+st.markdown(
+    "Compare the performance of both Machine Learning models "
+    "using standard evaluation metrics."
+)
+
+st.divider()
+
+# Model Evaluation Metrics
+
+st.subheader("📈 Model Evaluation Metrics")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.markdown("### Model 1")
+    st.metric("Mean Absolute Error (MAE)", "3.3953")
+    st.metric("Mean Squared Error (MSE)", "17.6037")
+    st.metric("R² Score", "0.1415")
+
+with col2:
+    st.markdown("### Model 2")
+    st.metric("Mean Absolute Error (MAE)", "1.6467")
+    st.metric("Mean Squared Error (MSE)", "5.6566")
+    st.metric("R² Score", "0.7241")
+
+# Model Comparison Chart
+
+st.subheader("📊 Model Performance Comparison")
+
+performance_data = pd.DataFrame({
+    "Model": ["Model 1", "Model 2"],
+    "MAE": [3.3953, 1.6467],
+    "MSE": [17.6037, 5.6566],
+    "R2 Score": [0.1415, 0.7241]
+})
+
+chart_col1, chart_col2 = st.columns(2)
+
+with chart_col1:
+    st.markdown("#### MAE Comparison")
+    st.bar_chart(performance_data.set_index("Model")["MAE"])
+
+with chart_col2:
+    st.markdown("#### R² Score Comparison")
+    st.bar_chart(performance_data.set_index("Model")["R2 Score"])
+
+st.markdown("#### MSE Comparison")
+st.bar_chart(performance_data.set_index("Model")["MSE"])
+
+# Model Performance Interpretation
+
+st.subheader("🏆 Best Performing Model")
+
+st.success(
+    "Model 2 performs better than Model 1 across all three evaluation metrics."
+)
+
+st.markdown("""
+**Why Model 2 performs better:**
+
+- Model 2 uses previous examination grades (G1 and G2).
+- Previous grades provide useful information about student academic performance.
+- Model 2 has lower prediction errors.
+- Model 2 has a higher R² score.
+
+**Important:** Model 1 is useful when previous examination grades are unavailable.
+""")
+
+st.divider()
+
 st.header("Student Grade Prediction")
 
 st.write(
