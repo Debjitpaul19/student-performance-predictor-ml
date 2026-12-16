@@ -1,11 +1,25 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import joblib
+
+# Project directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load trained ML models
+@st.cache_resource
+def load_models():
+    model1 = joblib.load(BASE_DIR / "models" / "student_model1.pkl")
+    model2 = joblib.load(BASE_DIR / "models" / "student_model2.pkl")
+
+    return model1, model2
 st.set_page_config(
     page_title="Student Performance Predictor",
     page_icon="🎓",
     layout="wide"
 )
+
+model1, model2 = load_models()
 
 st.title("🎓 Student Performance Predictor")
 
