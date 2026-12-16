@@ -11,6 +11,12 @@ Two predictive models have been developed:
 - **Model 1:** Predicts final grades without previous examination grades.
 - **Model 2:** Predicts final grades using previous examination grades (G1 and G2).
 
+## 🌐 Live Demo
+
+Try the application here:
+
+[Student Performance Predictor](https://student-performance-predictor-ml-19.streamlit.app/)
+
 ## 🛠️ Technologies Used
 
 - Python
@@ -81,10 +87,11 @@ streamlit run app/app.py
 
 ## 🔮 Future Improvements
 
-- Integrate trained models with the Streamlit application.
-- Deploy the application using Streamlit Community Cloud.
-- Improve model performance.
-- Add interactive data visualizations.
+- Experiment with advanced regression algorithms.
+- Improve prediction accuracy through hyperparameter tuning.
+- Add more interactive data visualizations.
+- Explore additional student performance datasets.
+- Implement model comparison and evaluation features.
 
 ## 👨‍💻 Author
 
@@ -93,3 +100,14 @@ streamlit run app/app.py
 B.Tech CSE (Artificial Intelligence)
 
 GitHub: https://github.com/Debjitpaul19
+
+## 📸 Application Screenshots
+
+### 🏠 Home Page
+![Home Page](screenshots/home.png)
+
+### 📝 Student Input Form
+![Student Input Form](screenshots/input-form.png)
+
+### 🎯 Prediction Results
+![Prediction Results](screenshots/prediction-results.png)
