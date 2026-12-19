@@ -573,8 +573,11 @@ if st.button("Predict Final Grade", type="primary"):
     else:
         selected_model = model2
 
-    # Generate prediction
+   # Generate prediction
     predicted_grade = selected_model.predict(input_df)[0]
+
+   # Restrict prediction to valid grade range (0–20)
+    predicted_grade = max(0, min(float(predicted_grade), 20))
 
     # Downloadable Prediction Report
 
