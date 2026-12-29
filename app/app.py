@@ -825,3 +825,5 @@ if st.button("🎯 Predict Final Examination Score", type="primary"):
                 "Predicted Score",
                 "Remaining Marks"
             ]
+        }
+                                 )
