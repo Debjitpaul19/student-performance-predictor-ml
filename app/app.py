@@ -360,14 +360,13 @@ col1, col2, col3 = st.columns(3)
 with col1:
 
     school = st.selectbox(
-        "Which school does the student attend?",
-        ["GP", "MS"],
-        format_func=lambda x: {
-            "GP": "Gabriel Pereira School",
-            "MS": "Mousinho da Silveira School"
-        }[x]
+    "What type of school does the student attend?",
+    ["GP", "MS"],
+    format_func=lambda x: {
+        "GP": "Government School",
+        "MS": "Private School"
+    }[x]
     )
-
     sex = st.selectbox(
         "What is the student's gender?",
         ["F", "M"],
